@@ -6,12 +6,11 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FAF7F2">
   <title>Buku Kecil Ulang Tahun</title>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <main class="app-shell" id="app">
-    <div class="ambient-shimmer" aria-hidden="true"></div>
     <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
     <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
     <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
@@ -35,14 +34,7 @@
     <!-- Tahap 1: Amplop Surat & Input Nama -->
     <section class="stage stage--intro is-active" id="stage-1" data-stage="1" aria-hidden="false" aria-labelledby="stage-1-title">
       <div class="envelope-wrap" id="envelope-wrap">
-        <div class="envelope envelope-breathing" id="envelope">
-          <svg class="env-corner env-corner--tl" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">
-            <path class="svg-draw" pathLength="100" d="M4 32V8C4 5.8 5.8 4 8 4H32" stroke="#C96F63" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <svg class="env-corner env-corner--br" viewBox="0 0 36 36" width="28" height="28" fill="none" aria-hidden="true">
-            <path class="svg-draw" pathLength="100" d="M32 4V28C32 30.2 30.2 32 28 32H4" stroke="#E3B567" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-
+        <div class="envelope" id="envelope">
           <div class="envelope-flap" aria-hidden="true">
             <svg class="envelope-flap-svg" viewBox="0 0 400 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M0 0H400V12L200 84L0 12V0Z" fill="#F3EDE3"/>
@@ -77,11 +69,9 @@
                 <span class="input-focus-line" aria-hidden="true"></span>
               </div>
               <p class="form-error" id="name-error" role="alert" aria-live="polite" hidden></p>
-              <button class="btn btn-primary btn-full btn-shimmer" id="submit-btn" type="submit">
+              <button class="btn btn-primary btn-full" id="submit-btn" type="submit">
                 <span>Masuk</span>
-                <svg class="btn-icon-wiggle" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
-                  <path d="M4 10H15M11 6L15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+                <span class="btn-arrow-nudge" aria-hidden="true">→</span>
               </button>
             </form>
           </div>
@@ -93,55 +83,26 @@
     <section class="stage stage--welcome" id="stage-2" data-stage="2" aria-hidden="true" aria-labelledby="stage-2-title">
       <div class="welcome-layout">
         <div class="sticker-row">
-          <div class="cartoon-burst-wrap dir-left" style="--stagger: 80ms;">
-            <span class="orbit-ring" aria-hidden="true">
-              <span class="orbit-dot orbit-dot--1"></span>
-              <span class="orbit-dot orbit-dot--2"></span>
-            </span>
+          <div class="cartoon-burst-wrap dir-left" style="--stagger: 60ms;">
             <button class="cartoon-slot" type="button" aria-label="Sentuh stiker kartun 1">
               <span class="cartoon-body idle-balloon">
                 <span class="cartoon-tap">
-                  <img
-                    class="cartoon-img"
-                    src="assets/kartun-1.webp"
-                    alt="Kartun kucing ceria"
-                    width="96"
-                    height="96"
-                    decoding="async"
-                    onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                  >
+                  <img class="cartoon-img" src="assets/kartun-1.webp" alt="Kartun kucing ceria" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                   <span class="cartoon-fallback" hidden>
-                    <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M20 33C20 33 7 24.4 7 15.2C7 10.9 10.4 7.5 14.5 7.5C17 7.5 19.1 8.8 20 10.8C20.9 8.8 23 7.5 25.5 7.5C29.6 7.5 33 10.9 33 15.2C33 24.4 20 33 20 33Z" fill="#C96F63"/>
-                    </svg>
+                    <svg viewBox="0 0 40 40" width="36" height="36" fill="none"><path d="M20 33C20 33 7 24.4 7 15.2C7 10.9 10.4 7.5 14.5 7.5C17 7.5 19.1 8.8 20 10.8C20.9 8.8 23 7.5 25.5 7.5C29.6 7.5 33 10.9 33 15.2C33 24.4 20 33 20 33Z" fill="#C96F63"/></svg>
                   </span>
                 </span>
               </span>
             </button>
           </div>
 
-          <div class="cartoon-burst-wrap dir-right" style="--stagger: 210ms;">
-            <span class="orbit-ring orbit-ring--rev" aria-hidden="true">
-              <span class="orbit-dot orbit-dot--1"></span>
-              <span class="orbit-dot orbit-dot--2"></span>
-              <span class="orbit-dot orbit-dot--3"></span>
-            </span>
+          <div class="cartoon-burst-wrap dir-right" style="--stagger: 160ms;">
             <button class="cartoon-slot" type="button" aria-label="Sentuh stiker kartun 2">
               <span class="cartoon-body idle-wiggle">
                 <span class="cartoon-tap">
-                  <img
-                    class="cartoon-img"
-                    src="assets/kartun-2.webp"
-                    alt="Kartun kucing duduk manis"
-                    width="96"
-                    height="96"
-                    decoding="async"
-                    onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                  >
+                  <img class="cartoon-img" src="assets/kartun-2.webp" alt="Kartun kucing duduk manis" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                   <span class="cartoon-fallback" hidden>
-                    <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M20 6L23.5 15.3L33 16.2L25.8 22.5L27.9 32L20 27L12.1 32L14.2 22.5L7 16.2L16.5 15.3L20 6Z" fill="#E3B567"/>
-                    </svg>
+                    <svg viewBox="0 0 40 40" width="36" height="36" fill="none"><path d="M20 6L23.5 15.3L33 16.2L25.8 22.5L27.9 32L20 27L12.1 32L14.2 22.5L7 16.2L16.5 15.3L20 6Z" fill="#E3B567"/></svg>
                   </span>
                 </span>
               </span>
@@ -152,8 +113,8 @@
         <div class="welcome-center">
           <p class="eyebrow">Halo!</p>
           <h2 class="display-title welcome-title" id="stage-2-title">
-            <span class="word-pop" style="--wd: 60ms;">Selamat</span>
-            <span class="word-pop" style="--wd: 170ms;">datang,</span>
+            <span class="word-pop" style="--wd: 40ms;">Selamat</span>
+            <span class="word-pop" style="--wd: 120ms;">datang,</span>
             <span class="name-underline-wrap">
               <span class="typewriter-name" id="typewriter-name" data-user-name></span><span class="type-cursor" id="type-cursor" aria-hidden="true"></span>
               <svg class="wavy-underline" id="wavy-underline" viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true">
@@ -162,66 +123,33 @@
             </span>
           </h2>
           <p class="lead-text">Ada beberapa lembar catatan kecil yang sudah disiapkan khusus untukmu hari ini.</p>
-          <button class="btn btn-primary btn-shimmer welcome-next-btn" id="to-stage-3-btn" type="button">
+          <button class="btn btn-primary" id="to-stage-3-btn" type="button">
             <span>Lanjut</span>
-            <svg class="btn-arrow-nudge" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
-              <path d="M4 10H15M11 6L15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <span class="btn-arrow-nudge" aria-hidden="true">→</span>
           </button>
         </div>
 
         <div class="sticker-row">
-          <div class="cartoon-burst-wrap dir-bottom" style="--stagger: 340ms;">
-            <span class="orbit-ring" aria-hidden="true">
-              <span class="orbit-dot orbit-dot--1"></span>
-              <span class="orbit-dot orbit-dot--2"></span>
-            </span>
+          <div class="cartoon-burst-wrap dir-bottom" style="--stagger: 260ms;">
             <button class="cartoon-slot" type="button" aria-label="Sentuh stiker kartun 3">
               <span class="cartoon-body idle-hop">
                 <span class="cartoon-tap">
-                  <img
-                    class="cartoon-img"
-                    src="assets/kartun-3.webp"
-                    alt="Ilustrasi perayaan ulang tahun"
-                    width="96"
-                    height="96"
-                    decoding="async"
-                    onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                  >
+                  <img class="cartoon-img" src="assets/kartun-3.webp" alt="Ilustrasi perayaan ulang tahun" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                   <span class="cartoon-fallback" hidden>
-                    <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="9" y="18" width="22" height="14" rx="3" stroke="#2A2421" stroke-width="2.2"/>
-                      <path d="M20 9V14M14 11V14M26 11V14" stroke="#E3B567" stroke-width="2.2" stroke-linecap="round"/>
-                    </svg>
+                    <svg viewBox="0 0 40 40" width="36" height="36" fill="none"><rect x="9" y="18" width="22" height="14" rx="3" stroke="#2A2421" stroke-width="2.2"/><path d="M20 9V14M14 11V14M26 11V14" stroke="#E3B567" stroke-width="2.2" stroke-linecap="round"/></svg>
                   </span>
                 </span>
               </span>
             </button>
           </div>
 
-          <div class="cartoon-burst-wrap dir-top" style="--stagger: 470ms;">
-            <span class="orbit-ring orbit-ring--rev" aria-hidden="true">
-              <span class="orbit-dot orbit-dot--1"></span>
-              <span class="orbit-dot orbit-dot--2"></span>
-              <span class="orbit-dot orbit-dot--3"></span>
-            </span>
+          <div class="cartoon-burst-wrap dir-top" style="--stagger: 360ms;">
             <button class="cartoon-slot" type="button" aria-label="Sentuh stiker kartun 4">
               <span class="cartoon-body idle-wobble">
                 <span class="cartoon-tap">
-                  <img
-                    class="cartoon-img"
-                    src="assets/kartun-4.webp"
-                    alt="Ilustrasi pesta ulang tahun"
-                    width="96"
-                    height="96"
-                    decoding="async"
-                    onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                  >
+                  <img class="cartoon-img" src="assets/kartun-4.webp" alt="Ilustrasi pesta ulang tahun" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                   <span class="cartoon-fallback" hidden>
-                    <svg viewBox="0 0 40 40" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="20" cy="15" r="8" stroke="#C96F63" stroke-width="2.2"/>
-                      <path d="M20 23V34M16 31C18 29 22 29 24 31" stroke="#2A2421" stroke-width="2.2" stroke-linecap="round"/>
-                    </svg>
+                    <svg viewBox="0 0 40 40" width="36" height="36" fill="none"><circle cx="20" cy="15" r="8" stroke="#C96F63" stroke-width="2.2"/><path d="M20 23V34M16 31C18 29 22 29 24 31" stroke="#2A2421" stroke-width="2.2" stroke-linecap="round"/></svg>
                   </span>
                 </span>
               </span>
@@ -241,40 +169,22 @@
         <form class="wish-form" id="wish-form" novalidate>
           <div class="wish-field">
             <label class="wish-label" for="wish-hope">Harapan di umur baru</label>
-            <textarea
-              class="wish-textarea"
-              id="wish-hope"
-              rows="2"
-              maxlength="240"
-              placeholder="Misal: sehat terus, lebih tenang, makin lancar..."
-            ></textarea>
+            <textarea class="wish-textarea" id="wish-hope" rows="2" maxlength="240" placeholder="Misal: sehat terus, lebih tenang, makin lancar..."></textarea>
           </div>
 
           <div class="wish-field">
             <label class="wish-label" for="wish-want">Hal yang lagi dipengenin</label>
-            <textarea
-              class="wish-textarea"
-              id="wish-want"
-              rows="2"
-              maxlength="240"
-              placeholder="Apa aja yang lagi pengen kamu capai atau punya..."
-            ></textarea>
+            <textarea class="wish-textarea" id="wish-want" rows="2" maxlength="240" placeholder="Apa aja yang lagi pengen kamu capai atau punya..."></textarea>
           </div>
 
           <div class="wish-field">
             <label class="wish-label" for="wish-prayer">Doa buat diri sendiri &amp; kita</label>
-            <textarea
-              class="wish-textarea"
-              id="wish-prayer"
-              rows="2"
-              maxlength="240"
-              placeholder="Tulis doa terbaikmu di sini..."
-            ></textarea>
+            <textarea class="wish-textarea" id="wish-prayer" rows="2" maxlength="240" placeholder="Tulis doa terbaikmu di sini..."></textarea>
           </div>
 
           <p class="form-error" id="wish-error" role="alert" aria-live="polite" hidden></p>
 
-          <button class="btn btn-primary btn-full btn-shimmer" id="save-wish-btn" type="submit">
+          <button class="btn btn-primary btn-full" id="save-wish-btn" type="submit">
             <span>Simpan &amp; Tiup Lilin</span>
             <span class="btn-arrow-nudge" aria-hidden="true">→</span>
           </button>
@@ -288,7 +198,7 @@
       </div>
     </section>
 
-    <!-- Tahap 3: Pembuka Ulang Tahun, Kue Interaktif & Sampul Mini-Buku -->
+    <!-- Tahap 3: Pembuka Ulang Tahun & Kue Lilin Interaktif -->
     <section class="stage stage--opener" id="stage-3" data-stage="3" aria-hidden="true" aria-labelledby="stage-3-title">
       <div class="mini-book-scene">
         <div class="mini-book-cover" id="mini-book-cover">
@@ -298,31 +208,20 @@
           <div class="cake-area">
             <button class="cake-widget" id="btn-cake" type="button" aria-label="Ketuk kue untuk meniup lilin ulang tahun">
               <svg class="cake-svg" viewBox="0 0 120 88" width="112" height="82" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle class="cake-ember ember-1" cx="42" cy="14" r="1.8" fill="#E3B567"/>
-                <circle class="cake-ember ember-2" cx="60" cy="10" r="2" fill="#C96F63"/>
-                <circle class="cake-ember ember-3" cx="78" cy="14" r="1.8" fill="#E3B567"/>
-
-                <path class="cake-smoke smoke-1" d="M42 25C40 20 44 16 41 11" stroke="#2A2421" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
-                <path class="cake-smoke smoke-2" d="M60 22C58 17 62 13 59 8" stroke="#2A2421" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
-                <path class="cake-smoke smoke-3" d="M78 25C76 20 80 16 77 11" stroke="#2A2421" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
+                <path class="cake-smoke" d="M42 25C40 20 44 16 41 11M60 22C58 17 62 13 59 8M78 25C76 20 80 16 77 11" stroke="#2A2421" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
 
                 <g class="cake-flame flame-1">
                   <path d="M42 15C44.5 18.5 45 21.5 42 23.5C39 21.5 39.5 18.5 42 15Z" fill="#E3B567"/>
-                  <path d="M42 18.5C43 20 43.2 21.5 42 22.5C40.8 21.5 41 20 42 18.5Z" fill="#C96F63"/>
                 </g>
                 <g class="cake-flame flame-2">
                   <path d="M60 12C62.8 16 63.3 19.5 60 21.8C56.7 19.5 57.2 16 60 12Z" fill="#E3B567"/>
-                  <path d="M60 16C61.2 17.8 61.4 19.5 60 20.6C58.6 19.5 58.8 17.8 60 16Z" fill="#C96F63"/>
                 </g>
                 <g class="cake-flame flame-3">
                   <path d="M78 15C80.5 18.5 81 21.5 78 23.5C75 21.5 75.5 18.5 78 15Z" fill="#E3B567"/>
-                  <path d="M78 18.5C79 20 79.2 21.5 78 22.5C76.8 21.5 77 20 78 18.5Z" fill="#C96F63"/>
                 </g>
 
-                <path class="cake-draw" pathLength="100" d="M40 25H44V39H40V25Z" fill="#FFFDF9" stroke="#2A2421" stroke-width="1.8" stroke-linejoin="round"/>
+                <path class="cake-draw" pathLength="100" d="M40 25H44V39H40V25ZM76 25H80V39H76V25Z" fill="#FFFDF9" stroke="#2A2421" stroke-width="1.8" stroke-linejoin="round"/>
                 <path class="cake-draw" pathLength="100" d="M58 23H62V39H58V23Z" fill="#FFFDF9" stroke="#C96F63" stroke-width="1.8" stroke-linejoin="round"/>
-                <path class="cake-draw" pathLength="100" d="M76 25H80V39H76V25Z" fill="#FFFDF9" stroke="#2A2421" stroke-width="1.8" stroke-linejoin="round"/>
-
                 <rect class="cake-draw" pathLength="100" x="24" y="39" width="72" height="34" rx="8" fill="#FAF7F2" stroke="#2A2421" stroke-width="2"/>
                 <path class="cake-draw" pathLength="100" d="M24 51C30 56 36 56 42 51C48 46 54 46 60 51C66 56 72 56 78 51C84 46 90 46 96 51" stroke="#C96F63" stroke-width="2.2" stroke-linecap="round"/>
                 <path class="cake-draw" pathLength="100" d="M14 75H106" stroke="#2A2421" stroke-width="2.2" stroke-linecap="round"/>
@@ -332,46 +231,26 @@
           </div>
 
           <div class="opener-stickers">
-            <div class="cartoon-burst-wrap dir-left" style="--stagger: 120ms;">
+            <div class="cartoon-burst-wrap">
               <button class="cartoon-slot cartoon-slot--sm" type="button" aria-label="Sentuh stiker pembuka 1">
                 <span class="cartoon-body idle-balloon">
                   <span class="cartoon-tap">
-                    <img
-                      class="cartoon-img"
-                      src="assets/kartun-1.webp"
-                      alt="Kartun kucing ceria"
-                      width="88"
-                      height="88"
-                      decoding="async"
-                      onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                    >
+                    <img class="cartoon-img" src="assets/kartun-1.webp" alt="Kartun kucing ceria" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                     <span class="cartoon-fallback" hidden>
-                      <svg viewBox="0 0 40 40" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 33C20 33 7 24.4 7 15.2C7 10.9 10.4 7.5 14.5 7.5C17 7.5 19.1 8.8 20 10.8C20.9 8.8 23 7.5 25.5 7.5C29.6 7.5 33 10.9 33 15.2C33 24.4 20 33 20 33Z" fill="#C96F63"/>
-                      </svg>
+                      <svg viewBox="0 0 40 40" width="32" height="32" fill="none"><path d="M20 33C20 33 7 24.4 7 15.2C7 10.9 10.4 7.5 14.5 7.5C17 7.5 19.1 8.8 20 10.8C20.9 8.8 23 7.5 25.5 7.5C29.6 7.5 33 10.9 33 15.2C33 24.4 20 33 20 33Z" fill="#C96F63"/></svg>
                     </span>
                   </span>
                 </span>
               </button>
             </div>
 
-            <div class="cartoon-burst-wrap dir-right" style="--stagger: 240ms;">
+            <div class="cartoon-burst-wrap">
               <button class="cartoon-slot cartoon-slot--sm" type="button" aria-label="Sentuh stiker pembuka 2">
                 <span class="cartoon-body idle-hop">
                   <span class="cartoon-tap">
-                    <img
-                      class="cartoon-img"
-                      src="assets/kartun-3.webp"
-                      alt="Ilustrasi perayaan ulang tahun"
-                      width="88"
-                      height="88"
-                      decoding="async"
-                      onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                    >
+                    <img class="cartoon-img" src="assets/kartun-3.webp" alt="Ilustrasi perayaan ulang tahun" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                     <span class="cartoon-fallback" hidden>
-                      <svg viewBox="0 0 40 40" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 6L23.5 15.3L33 16.2L25.8 22.5L27.9 32L20 27L12.1 32L14.2 22.5L7 16.2L16.5 15.3L20 6Z" fill="#E3B567"/>
-                      </svg>
+                      <svg viewBox="0 0 40 40" width="32" height="32" fill="none"><path d="M20 6L23.5 15.3L33 16.2L25.8 22.5L27.9 32L20 27L12.1 32L14.2 22.5L7 16.2L16.5 15.3L20 6Z" fill="#E3B567"/></svg>
                     </span>
                   </span>
                 </span>
@@ -380,36 +259,27 @@
           </div>
 
           <div class="opener-copy">
-            <p class="eyebrow opener-kicker">
-              <span class="double-heartbeat" aria-hidden="true">
-                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M10 17C10 17 3 12.4 3 7.5C3 5.2 4.8 3.5 7 3.5C8.3 3.5 9.4 4.2 10 5.3C10.6 4.2 11.7 3.5 13 3.5C15.2 3.5 17 5.2 17 7.5C17 12.4 10 17 10 17Z" fill="currentColor"/>
-                </svg>
-              </span>
-              Hari spesialmu
-            </p>
+            <p class="eyebrow opener-kicker">Hari spesialmu ♥</p>
             <h2 class="display-title opener-reveal" id="stage-3-title">Selamat ulang tahun, <span data-user-name></span></h2>
             <p class="cake-wish-note" id="stage-3-wish-note">Tiup lilinnya biar semua harapan &amp; doamu diaminkan ✨</p>
             <p class="lead-text opener-sub">Geser ke samping untuk membuka tiap halaman...</p>
           </div>
 
-          <button class="btn btn-primary btn-shimmer opener-btn" id="open-book-btn" type="button">
+          <button class="btn btn-primary opener-btn" id="open-book-btn" type="button">
             <span>Buka Bukunya</span>
-            <svg class="btn-arrow-nudge" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
-              <path d="M4 10H15M11 6L15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+            <span class="btn-arrow-nudge" aria-hidden="true">→</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Tahap 4: Buku 7 Halaman 3D Page-Flip -->
+    <!-- Tahap 4: Buku 7 Halaman Ringan (Hanya 2 Layer GPU Aktif) -->
     <section class="stage stage--book" id="stage-4" data-stage="4" aria-hidden="true" aria-label="Buku ucapan ulang tahun">
       <div class="book-shell-inner">
         <header class="book-header">
           <div class="book-header-row">
             <span class="book-label">
-              <span class="bookmark-sway" aria-hidden="true"></span>
+              <span class="bookmark-tag" aria-hidden="true"></span>
               Buku Kecil
             </span>
             <span class="page-counter-wrap">
@@ -417,53 +287,26 @@
             </span>
           </div>
           <div class="book-progress-track" aria-hidden="true">
-            <span class="book-progress-fill" id="book-progress-fill">
-              <span class="progress-sheen"></span>
-            </span>
+            <span class="book-progress-fill" id="book-progress-fill"></span>
           </div>
         </header>
 
         <div class="book-stage-wrap">
-          <div
-            class="book-stack"
-            id="book-stack"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Halaman buku ulang tahun"
-            tabindex="0"
-          >
+          <div class="book-stack" id="book-stack" role="region" aria-roledescription="carousel" aria-label="Halaman buku ulang tahun" tabindex="0">
             <!-- Halaman 1 -->
-            <article class="book-slide is-current" data-page="1" aria-label="Halaman 1 dari 7">
-              <div class="book-page">
-                <span class="page-flip-shadow" aria-hidden="true"></span>
-                <span class="page-corner-curl" aria-hidden="true"></span>
-                <svg class="page-doodle page-doodle--bl doodle-twinkle" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-                  <path d="M10 2L11.7 8.3L18 10L11.7 11.7L10 18L8.3 11.7L2 10L8.3 8.3L10 2Z" fill="#E3B567"/>
-                </svg>
-                <svg class="page-doodle page-doodle--tr doodle-spin" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
-                  <circle cx="10" cy="10" r="3" stroke="#C96F63" stroke-width="1.5"/>
-                  <path d="M10 2V5M10 15V18M2 10H5M15 10H18" stroke="#E3B567" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
+            <article class="book-page book-slide is-current" data-page="1" aria-label="Halaman 1 dari 7">
+              <div class="book-sheet">
+                <span class="page-corner-fold" aria-hidden="true"></span>
                 <div class="book-page-scroll">
                   <div class="page-top">
                     <span class="page-tag">Hal. 01</span>
-                    <div class="cartoon-burst-wrap slide-in-left">
+                    <div class="cartoon-burst-wrap">
                       <button class="cartoon-slot cartoon-slot--xs" type="button" aria-label="Sentuh stiker halaman 1">
-                        <span class="cartoon-body idle-balloon">
+                        <span class="cartoon-body">
                           <span class="cartoon-tap">
-                            <img
-                              class="cartoon-img"
-                              src="assets/kartun-1.webp"
-                              alt="Kartun kucing ceria"
-                              width="72"
-                              height="72"
-                              decoding="async"
-                              onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                            >
+                            <img class="cartoon-img" src="assets/kartun-1.webp" alt="Kartun kucing ceria" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                             <span class="cartoon-fallback" hidden>
-                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20 33C20 33 7 24.4 7 15.2C7 10.9 10.4 7.5 14.5 7.5C17 7.5 19.1 8.8 20 10.8C20.9 8.8 23 7.5 25.5 7.5C29.6 7.5 33 10.9 33 15.2C33 24.4 20 33 20 33Z" fill="#C96F63"/>
-                              </svg>
+                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none"><path d="M20 33C20 33 7 24.4 7 15.2C7 10.9 10.4 7.5 14.5 7.5C17 7.5 19.1 8.8 20 10.8C20.9 8.8 23 7.5 25.5 7.5C29.6 7.5 33 10.9 33 15.2C33 24.4 20 33 20 33Z" fill="#C96F63"/></svg>
                             </span>
                           </span>
                         </span>
@@ -480,36 +323,19 @@
             </article>
 
             <!-- Halaman 2 -->
-            <article class="book-slide is-under" data-page="2" aria-label="Halaman 2 dari 7">
-              <div class="book-page">
-                <span class="page-flip-shadow" aria-hidden="true"></span>
-                <span class="page-corner-curl" aria-hidden="true"></span>
-                <svg class="page-doodle page-doodle--bl doodle-pulse" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
-                  <path d="M10 17C10 17 3 12.4 3 7.5C3 5.2 4.8 3.5 7 3.5C8.3 3.5 9.4 4.2 10 5.3C10.6 4.2 11.7 3.5 13 3.5C15.2 3.5 17 5.2 17 7.5C17 12.4 10 17 10 17Z" stroke="#C96F63" stroke-width="1.6"/>
-                </svg>
-                <svg class="page-doodle page-doodle--tr doodle-twinkle" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
-                  <path d="M10 2L11.7 8.3L18 10L11.7 11.7L10 18L8.3 11.7L2 10L8.3 8.3L10 2Z" fill="#E3B567"/>
-                </svg>
+            <article class="book-page book-slide is-under" data-page="2" aria-label="Halaman 2 dari 7">
+              <div class="book-sheet">
+                <span class="page-corner-fold" aria-hidden="true"></span>
                 <div class="book-page-scroll">
                   <div class="page-top">
                     <span class="page-tag">Hal. 02</span>
-                    <div class="cartoon-burst-wrap slide-in-top">
+                    <div class="cartoon-burst-wrap">
                       <button class="cartoon-slot cartoon-slot--xs" type="button" aria-label="Sentuh stiker halaman 2">
-                        <span class="cartoon-body idle-wiggle">
+                        <span class="cartoon-body">
                           <span class="cartoon-tap">
-                            <img
-                              class="cartoon-img"
-                              src="assets/kartun-2.webp"
-                              alt="Kartun kucing duduk manis"
-                              width="72"
-                              height="72"
-                              decoding="async"
-                              onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                            >
+                            <img class="cartoon-img" src="assets/kartun-2.webp" alt="Kartun kucing duduk manis" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                             <span class="cartoon-fallback" hidden>
-                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20 6L23.5 15.3L33 16.2L25.8 22.5L27.9 32L20 27L12.1 32L14.2 22.5L7 16.2L16.5 15.3L20 6Z" fill="#E3B567"/>
-                              </svg>
+                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none"><path d="M20 6L23.5 15.3L33 16.2L25.8 22.5L27.9 32L20 27L12.1 32L14.2 22.5L7 16.2L16.5 15.3L20 6Z" fill="#E3B567"/></svg>
                             </span>
                           </span>
                         </span>
@@ -524,38 +350,19 @@
             </article>
 
             <!-- Halaman 3 -->
-            <article class="book-slide is-hidden-stack" data-page="3" aria-label="Halaman 3 dari 7">
-              <div class="book-page">
-                <span class="page-flip-shadow" aria-hidden="true"></span>
-                <span class="page-corner-curl" aria-hidden="true"></span>
-                <svg class="page-doodle page-doodle--bl doodle-spin" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-                  <circle cx="10" cy="10" r="3" stroke="#E3B567" stroke-width="1.5"/>
-                  <path d="M10 2V5M10 15V18M2 10H5M15 10H18" stroke="#C96F63" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-                <svg class="page-doodle page-doodle--tr doodle-pulse" viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
-                  <path d="M10 17C10 17 3 12.4 3 7.5C3 5.2 4.8 3.5 7 3.5C8.3 3.5 9.4 4.2 10 5.3C10.6 4.2 11.7 3.5 13 3.5C15.2 3.5 17 5.2 17 7.5C17 12.4 10 17 10 17Z" fill="#C96F63"/>
-                </svg>
+            <article class="book-page book-slide is-hidden-stack" data-page="3" aria-label="Halaman 3 dari 7">
+              <div class="book-sheet">
+                <span class="page-corner-fold" aria-hidden="true"></span>
                 <div class="book-page-scroll">
                   <div class="page-top">
                     <span class="page-tag">Hal. 03</span>
-                    <div class="cartoon-burst-wrap slide-in-right">
+                    <div class="cartoon-burst-wrap">
                       <button class="cartoon-slot cartoon-slot--xs" type="button" aria-label="Sentuh stiker halaman 3">
-                        <span class="cartoon-body idle-hop">
+                        <span class="cartoon-body">
                           <span class="cartoon-tap">
-                            <img
-                              class="cartoon-img"
-                              src="assets/kartun-3.webp"
-                              alt="Ilustrasi perayaan ulang tahun"
-                              width="72"
-                              height="72"
-                              decoding="async"
-                              onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                            >
+                            <img class="cartoon-img" src="assets/kartun-3.webp" alt="Ilustrasi perayaan ulang tahun" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                             <span class="cartoon-fallback" hidden>
-                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="9" y="18" width="22" height="14" rx="3" stroke="#2A2421" stroke-width="2.2"/>
-                                <path d="M20 9V14M14 11V14M26 11V14" stroke="#E3B567" stroke-width="2.2" stroke-linecap="round"/>
-                              </svg>
+                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none"><rect x="9" y="18" width="22" height="14" rx="3" stroke="#2A2421" stroke-width="2.2"/><path d="M20 9V14M14 11V14M26 11V14" stroke="#E3B567" stroke-width="2.2" stroke-linecap="round"/></svg>
                             </span>
                           </span>
                         </span>
@@ -570,38 +377,19 @@
             </article>
 
             <!-- Halaman 4 -->
-            <article class="book-slide is-hidden-stack" data-page="4" aria-label="Halaman 4 dari 7">
-              <div class="book-page">
-                <span class="page-flip-shadow" aria-hidden="true"></span>
-                <span class="page-corner-curl" aria-hidden="true"></span>
-                <svg class="page-doodle page-doodle--bl doodle-twinkle" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-                  <path d="M10 2L11.7 8.3L18 10L11.7 11.7L10 18L8.3 11.7L2 10L8.3 8.3L10 2Z" fill="#E3B567"/>
-                </svg>
-                <svg class="page-doodle page-doodle--tr doodle-spin" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
-                  <circle cx="10" cy="10" r="3" stroke="#C96F63" stroke-width="1.5"/>
-                  <path d="M10 2V5M10 15V18M2 10H5M15 10H18" stroke="#E3B567" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
+            <article class="book-page book-slide is-hidden-stack" data-page="4" aria-label="Halaman 4 dari 7">
+              <div class="book-sheet">
+                <span class="page-corner-fold" aria-hidden="true"></span>
                 <div class="book-page-scroll">
                   <div class="page-top">
                     <span class="page-tag">Hal. 04</span>
-                    <div class="cartoon-burst-wrap slide-in-bottom">
+                    <div class="cartoon-burst-wrap">
                       <button class="cartoon-slot cartoon-slot--xs" type="button" aria-label="Sentuh stiker halaman 4">
-                        <span class="cartoon-body idle-wobble">
+                        <span class="cartoon-body">
                           <span class="cartoon-tap">
-                            <img
-                              class="cartoon-img"
-                              src="assets/kartun-4.webp"
-                              alt="Ilustrasi pesta ulang tahun"
-                              width="72"
-                              height="72"
-                              decoding="async"
-                              onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                            >
+                            <img class="cartoon-img" src="assets/kartun-4.webp" alt="Ilustrasi pesta ulang tahun" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                             <span class="cartoon-fallback" hidden>
-                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="20" cy="15" r="8" stroke="#C96F63" stroke-width="2.2"/>
-                                <path d="M20 23V34" stroke="#2A2421" stroke-width="2.2" stroke-linecap="round"/>
-                              </svg>
+                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none"><circle cx="20" cy="15" r="8" stroke="#C96F63" stroke-width="2.2"/><path d="M20 23V34" stroke="#2A2421" stroke-width="2.2" stroke-linecap="round"/></svg>
                             </span>
                           </span>
                         </span>
@@ -616,36 +404,19 @@
             </article>
 
             <!-- Halaman 5 -->
-            <article class="book-slide is-hidden-stack" data-page="5" aria-label="Halaman 5 dari 7">
-              <div class="book-page">
-                <span class="page-flip-shadow" aria-hidden="true"></span>
-                <span class="page-corner-curl" aria-hidden="true"></span>
-                <svg class="page-doodle page-doodle--bl doodle-pulse" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
-                  <path d="M10 17C10 17 3 12.4 3 7.5C3 5.2 4.8 3.5 7 3.5C8.3 3.5 9.4 4.2 10 5.3C10.6 4.2 11.7 3.5 13 3.5C15.2 3.5 17 5.2 17 7.5C17 12.4 10 17 10 17Z" stroke="#C96F63" stroke-width="1.6"/>
-                </svg>
-                <svg class="page-doodle page-doodle--tr doodle-twinkle" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
-                  <path d="M10 2L11.7 8.3L18 10L11.7 11.7L10 18L8.3 11.7L2 10L8.3 8.3L10 2Z" fill="#E3B567"/>
-                </svg>
+            <article class="book-page book-slide is-hidden-stack" data-page="5" aria-label="Halaman 5 dari 7">
+              <div class="book-sheet">
+                <span class="page-corner-fold" aria-hidden="true"></span>
                 <div class="book-page-scroll">
                   <div class="page-top">
                     <span class="page-tag">Hal. 05</span>
-                    <div class="cartoon-burst-wrap slide-in-left">
+                    <div class="cartoon-burst-wrap">
                       <button class="cartoon-slot cartoon-slot--xs" type="button" aria-label="Sentuh stiker halaman 5">
-                        <span class="cartoon-body idle-balloon">
+                        <span class="cartoon-body">
                           <span class="cartoon-tap">
-                            <img
-                              class="cartoon-img"
-                              src="assets/kartun-1.webp"
-                              alt="Kartun kucing ceria"
-                              width="72"
-                              height="72"
-                              decoding="async"
-                              onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                            >
+                            <img class="cartoon-img" src="assets/kartun-1.webp" alt="Kartun kucing ceria" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                             <span class="cartoon-fallback" hidden>
-                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20 33C20 33 7 24.4 7 15.2C7 10.9 10.4 7.5 14.5 7.5C17 7.5 19.1 8.8 20 10.8C20.9 8.8 23 7.5 25.5 7.5C29.6 7.5 33 10.9 33 15.2C33 24.4 20 33 20 33Z" fill="#C96F63"/>
-                              </svg>
+                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none"><path d="M20 33C20 33 7 24.4 7 15.2C7 10.9 10.4 7.5 14.5 7.5C17 7.5 19.1 8.8 20 10.8C20.9 8.8 23 7.5 25.5 7.5C29.6 7.5 33 10.9 33 15.2C33 24.4 20 33 20 33Z" fill="#C96F63"/></svg>
                             </span>
                           </span>
                         </span>
@@ -661,37 +432,19 @@
             </article>
 
             <!-- Halaman 6 -->
-            <article class="book-slide is-hidden-stack" data-page="6" aria-label="Halaman 6 dari 7">
-              <div class="book-page">
-                <span class="page-flip-shadow" aria-hidden="true"></span>
-                <span class="page-corner-curl" aria-hidden="true"></span>
-                <svg class="page-doodle page-doodle--bl doodle-spin" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
-                  <circle cx="10" cy="10" r="3" stroke="#E3B567" stroke-width="1.5"/>
-                  <path d="M10 2V5M10 15V18M2 10H5M15 10H18" stroke="#C96F63" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-                <svg class="page-doodle page-doodle--tr doodle-pulse" viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
-                  <path d="M10 17C10 17 3 12.4 3 7.5C3 5.2 4.8 3.5 7 3.5C8.3 3.5 9.4 4.2 10 5.3C10.6 4.2 11.7 3.5 13 3.5C15.2 3.5 17 5.2 17 7.5C17 12.4 10 17 10 17Z" fill="#C96F63"/>
-                </svg>
+            <article class="book-page book-slide is-hidden-stack" data-page="6" aria-label="Halaman 6 dari 7">
+              <div class="book-sheet">
+                <span class="page-corner-fold" aria-hidden="true"></span>
                 <div class="book-page-scroll">
                   <div class="page-top">
                     <span class="page-tag">Hal. 06</span>
-                    <div class="cartoon-burst-wrap slide-in-right">
+                    <div class="cartoon-burst-wrap">
                       <button class="cartoon-slot cartoon-slot--xs" type="button" aria-label="Sentuh stiker halaman 6">
-                        <span class="cartoon-body idle-wiggle">
+                        <span class="cartoon-body">
                           <span class="cartoon-tap">
-                            <img
-                              class="cartoon-img"
-                              src="assets/kartun-2.webp"
-                              alt="Kartun kucing duduk manis"
-                              width="72"
-                              height="72"
-                              decoding="async"
-                              onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                            >
+                            <img class="cartoon-img" src="assets/kartun-2.webp" alt="Kartun kucing duduk manis" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                             <span class="cartoon-fallback" hidden>
-                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20 6L23.5 15.3L33 16.2L25.8 22.5L27.9 32L20 27L12.1 32L14.2 22.5L7 16.2L16.5 15.3L20 6Z" fill="#E3B567"/>
-                              </svg>
+                              <svg viewBox="0 0 40 40" width="26" height="26" fill="none"><path d="M20 6L23.5 15.3L33 16.2L25.8 22.5L27.9 32L20 27L12.1 32L14.2 22.5L7 16.2L16.5 15.3L20 6Z" fill="#E3B567"/></svg>
                             </span>
                           </span>
                         </span>
@@ -707,9 +460,8 @@
             </article>
 
             <!-- Halaman 7 -->
-            <article class="book-slide is-hidden-stack" data-page="7" aria-label="Halaman 7 dari 7">
-              <div class="book-page book-page--final">
-                <span class="page-flip-shadow" aria-hidden="true"></span>
+            <article class="book-page book-slide is-hidden-stack" data-page="7" aria-label="Halaman 7 dari 7">
+              <div class="book-sheet book-sheet--final">
                 <div class="finale-rain" id="finale-rain" aria-hidden="true"></div>
                 <div class="book-page-scroll">
                   <div class="page-top">
@@ -718,51 +470,26 @@
 
                   <div class="final-content">
                     <div class="final-stickers reveal-item" style="--i: 0;">
-                      <svg class="finale-ring-svg" viewBox="0 0 140 140" width="140" height="140" fill="none" aria-hidden="true">
-                        <circle cx="70" cy="70" r="60" stroke="#E3B567" stroke-width="1.5" stroke-dasharray="5 6"/>
-                        <path d="M70 4L71.5 9L76.5 10.5L71.5 12L70 17L68.5 12L63.5 10.5L68.5 9L70 4Z" fill="#E3B567"/>
-                        <path d="M70 123L71.5 128L76.5 129.5L71.5 131L70 136L68.5 131L63.5 129.5L68.5 128L70 123Z" fill="#C96F63"/>
-                      </svg>
-                      <div class="cartoon-burst-wrap slide-in-left">
+                      <div class="cartoon-burst-wrap">
                         <button class="cartoon-slot cartoon-slot--sm" type="button" aria-label="Sentuh stiker penutup 1">
                           <span class="cartoon-body dance-a">
                             <span class="cartoon-tap">
-                              <img
-                                class="cartoon-img"
-                                src="assets/kartun-3.webp"
-                                alt="Ilustrasi perayaan ulang tahun"
-                                width="88"
-                                height="88"
-                                decoding="async"
-                                onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                              >
+                              <img class="cartoon-img" src="assets/kartun-3.webp" alt="Ilustrasi perayaan ulang tahun" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                               <span class="cartoon-fallback" hidden>
-                                <svg viewBox="0 0 40 40" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M20 33C20 33 7 24.4 7 15.2C7 10.9 10.4 7.5 14.5 7.5C17 7.5 19.1 8.8 20 10.8C20.9 8.8 23 7.5 25.5 7.5C29.6 7.5 33 10.9 33 15.2C33 24.4 20 33 20 33Z" fill="#C96F63"/>
-                                </svg>
+                                <svg viewBox="0 0 40 40" width="32" height="32" fill="none"><path d="M20 33C20 33 7 24.4 7 15.2C7 10.9 10.4 7.5 14.5 7.5C17 7.5 19.1 8.8 20 10.8C20.9 8.8 23 7.5 25.5 7.5C29.6 7.5 33 10.9 33 15.2C33 24.4 20 33 20 33Z" fill="#C96F63"/></svg>
                               </span>
                             </span>
                           </span>
                         </button>
                       </div>
 
-                      <div class="cartoon-burst-wrap slide-in-right">
+                      <div class="cartoon-burst-wrap">
                         <button class="cartoon-slot cartoon-slot--sm" type="button" aria-label="Sentuh stiker penutup 2">
                           <span class="cartoon-body dance-b">
                             <span class="cartoon-tap">
-                              <img
-                                class="cartoon-img"
-                                src="assets/kartun-4.webp"
-                                alt="Ilustrasi pesta ulang tahun"
-                                width="88"
-                                height="88"
-                                decoding="async"
-                                onerror="this.hidden=true;this.nextElementSibling.hidden=false;"
-                              >
+                              <img class="cartoon-img" src="assets/kartun-4.webp" alt="Ilustrasi pesta ulang tahun" width="100" height="100" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                               <span class="cartoon-fallback" hidden>
-                                <svg viewBox="0 0 40 40" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M20 6L23.5 15.3L33 16.2L25.8 22.5L27.9 32L20 27L12.1 32L14.2 22.5L7 16.2L16.5 15.3L20 6Z" fill="#E3B567"/>
-                                </svg>
+                                <svg viewBox="0 0 40 40" width="32" height="32" fill="none"><path d="M20 6L23.5 15.3L33 16.2L25.8 22.5L27.9 32L20 27L12.1 32L14.2 22.5L7 16.2L16.5 15.3L20 6Z" fill="#E3B567"/></svg>
                               </span>
                             </span>
                           </span>
@@ -771,10 +498,7 @@
                     </div>
 
                     <h2 class="page-closing reveal-item" style="--i: 1;">
-                      <span class="closing-pop-wrap">
-                        I love you. Happy birthday, my favorite person! <span class="heart-beat">❤️</span>
-                        <span class="closing-sheen" aria-hidden="true"></span>
-                      </span>
+                      I love you. Happy birthday, my favorite person! <span class="heart-beat">❤️</span>
                     </h2>
 
                     <div class="wish-summary-card reveal-item" id="wish-summary-card" style="--i: 2;" hidden>
@@ -785,13 +509,13 @@
                     <div class="final-actions reveal-item" style="--i: 3;">
                       <div class="wa-cta-wrap">
                         <a
-                          class="btn btn-primary btn-full btn-shimmer"
+                          class="btn btn-primary btn-full"
                           id="wa-btn"
                           href="https://wa.me/6283150107550"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <svg class="wa-icon-wiggle" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                          <svg class="wa-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
                             <path d="M10 17C10 17 3.5 12.6 3.5 7.8C3.5 5.4 5.3 3.7 7.4 3.7C8.6 3.7 9.6 4.3 10 5.3C10.4 4.3 11.4 3.7 12.6 3.7C14.7 3.7 16.5 5.4 16.5 7.8C16.5 12.6 10 17 10 17Z" fill="currentColor"/>
                           </svg>
                           <span>Ucapkan Terima Kasih di WhatsApp</span>
