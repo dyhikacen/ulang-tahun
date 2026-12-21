@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FAF7F2">
   <title>Buku Kecil Ulang Tahun</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="app.js?v=2" defer></script>
 </head>
 <body>
   <main class="app-shell" id="app">
@@ -16,10 +16,10 @@
     <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
     <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
 
-    <audio id="bg-audio" src="assets/about-you.mp3" preload="auto" autoplay loop playsinline></audio>
+    <audio id="bg-audio" src="assets/about-you.mp3" preload="auto" loop playsinline></audio>
     <button
       class="sound-toggle"
-      id="btn-sound"
+      id="music-btn"
       type="button"
       aria-label="Putar atau jeda musik latar"
       aria-pressed="false"
@@ -29,7 +29,7 @@
         <span class="sound-bar"></span>
         <span class="sound-bar"></span>
       </span>
-      <span class="sound-label" id="sound-label">Putar</span>
+      <span class="sound-label" id="sound-label">Musik</span>
     </button>
 
     <!-- Tahap 1: Amplop Surat & Input Nama -->
@@ -77,7 +77,7 @@
                 <span class="input-focus-line" aria-hidden="true"></span>
               </div>
               <p class="form-error" id="name-error" role="alert" aria-live="polite" hidden></p>
-              <button class="btn btn-primary btn-full btn-shimmer" id="btn-submit-name" type="submit">
+              <button class="btn btn-primary btn-full btn-shimmer" id="submit-btn" type="submit">
                 <span>Masuk</span>
                 <svg class="btn-icon-wiggle" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
                   <path d="M4 10H15M11 6L15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -162,7 +162,7 @@
             </span>
           </h2>
           <p class="lead-text">Ada beberapa lembar catatan kecil yang sudah disiapkan khusus untukmu hari ini.</p>
-          <button class="btn btn-primary btn-shimmer welcome-next-btn" id="btn-to-stage-3" type="button">
+          <button class="btn btn-primary btn-shimmer welcome-next-btn" id="to-stage-3-btn" type="button">
             <span>Lanjut</span>
             <svg class="btn-arrow-nudge" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
               <path d="M4 10H15M11 6L15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -335,7 +335,7 @@
             <p class="lead-text opener-sub">Geser ke samping untuk membuka tiap halaman...</p>
           </div>
 
-          <button class="btn btn-primary btn-shimmer opener-btn" id="btn-to-stage-4" type="button">
+          <button class="btn btn-primary btn-shimmer opener-btn" id="open-book-btn" type="button">
             <span>Buka Bukunya</span>
             <svg class="btn-arrow-nudge" viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
               <path d="M4 10H15M11 6L15 10L11 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -745,9 +745,9 @@
         </div>
 
         <nav class="book-nav" aria-label="Navigasi halaman buku">
-          <button class="btn btn-nav" id="btn-prev" type="button" disabled>Sebelumnya</button>
+          <button class="btn btn-nav" id="prev-page-btn" type="button" disabled>Sebelumnya</button>
           <div class="page-dots" id="page-dots" role="tablist" aria-label="Pilih halaman"></div>
-          <button class="btn btn-nav" id="btn-next" type="button">Berikutnya</button>
+          <button class="btn btn-nav" id="next-page-btn" type="button">Berikutnya</button>
         </nav>
       </div>
     </section>

@@ -13,19 +13,19 @@
   const SWIPE_THRESHOLD = 60;
   const CONFETTI_COLORS = ['#C96F63', '#E8B4A6', '#2A2421', '#E3B567'];
   const REACTION_TEXTS = ['♥', '✨', 'Happy!', 'Gemes!', 'Yay!'];
-  const TARGET_VOLUME = 0.55;
+
+  let userMuted = false;
 
   const state = {
     name: '',
     stage: 1,
     page: 0,
     isTransitioning: false,
-    soundMuted: false,
     typedCount: 0,
   };
 
   const bgAudio = document.getElementById('bg-audio');
-  const btnSound = document.getElementById('btn-sound');
+  const musicBtn = document.getElementById('music-btn');
   const soundLabel = document.getElementById('sound-label');
 
   const ambientLayer = document.getElementById('ambient-layer');
@@ -45,17 +45,18 @@
   const nameForm = document.getElementById('name-form');
   const nameInput = document.getElementById('name-input');
   const nameError = document.getElementById('name-error');
+  const submitBtn = document.getElementById('submit-btn');
   const nameTargets = Array.from(document.querySelectorAll('[data-user-name]'));
 
   const typewriterName = document.getElementById('typewriter-name');
   const typeCursor = document.getElementById('type-cursor');
   const wavyUnderline = document.getElementById('wavy-underline');
-  const btnToStage3 = document.getElementById('btn-to-stage-3');
+  const toStage3Btn = document.getElementById('to-stage-3-btn');
 
   const miniBookCover = document.getElementById('mini-book-cover');
   const btnCake = document.getElementById('btn-cake');
   const cakeHint = document.getElementById('cake-hint');
-  const btnToStage4 = document.getElementById('btn-to-stage-4');
+  const openBookBtn = document.getElementById('open-book-btn');
 
   const bookStack = document.getElementById('book-stack');
   const bookSlides = Array.from(document.querySelectorAll('.book-slide'));
@@ -63,8 +64,8 @@
   const progressFill = document.getElementById('book-progress-fill');
   const pageDotsWrap = document.getElementById('page-dots');
   const finaleRain = document.getElementById('finale-rain');
-  const btnPrev = document.getElementById('btn-prev');
-  const btnNext = document.getElementById('btn-next');
+  const prevPageBtn = document.getElementById('prev-page-btn');
+  const nextPageBtn = document.getElementById('next-page-btn');
   const btnRestart = document.getElementById('btn-restart-book');
   const waCta = document.getElementById('wa-cta');
 
@@ -74,7 +75,6 @@
   let pageDots = [];
   let typewriterTimer = 0;
   let cursorDoneTimer = 0;
-  let audioFadeRaf = 0;
   let lastTrailTime = 0;
   let activeTrailCount = 0;
 
@@ -152,132 +152,43 @@
     return svg;
   }
 
-  /* Audio & Autoplay */
-  function updateSoundUI(isPlaying) {
-    if (!btnSound || !soundLabel) return;
-    btnSound.classList.toggle('is-playing', isPlaying);
-    btnSound.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
-    soundLabel.textContent = isPlaying ? 'Musik' : state.soundMuted ? 'Mati' : 'Putar';
+  /* Audio Sinkron Mobile-Friendly */
+  function syncMusicButton() {
+    if (!musicBtn || !soundLabel || !bgAudio) return;
+    const isPlaying = !bgAudio.paused && !bgAudio.ended;
+    musicBtn.classList.toggle('is-playing', isPlaying);
+    musicBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    soundLabel.textContent = isPlaying ? 'Musik' : 'Pause';
   }
 
-  function fadeInAudio(target = TARGET_VOLUME, duration = 900) {
-    if (!bgAudio) return;
-    if (audioFadeRaf) {
-      cancelAnimationFrame(audioFadeRaf);
-      audioFadeRaf = 0;
-    }
-
-    const startTime = performance.now();
-    try {
-      bgAudio.volume = 0;
-    } catch {
-      return;
-    }
-
-    function tick(now) {
-      const progress = Math.min(1, (now - startTime) / duration);
-      try {
-        bgAudio.volume = Number((target * progress).toFixed(3));
-      } catch {
-        audioFadeRaf = 0;
-        return;
-      }
-
-      if (progress < 1 && !bgAudio.paused) {
-        audioFadeRaf = requestAnimationFrame(tick);
-      } else {
-        audioFadeRaf = 0;
-      }
-    }
-
-    audioFadeRaf = requestAnimationFrame(tick);
-  }
-
-  function removeUnlockListeners() {
-    document.removeEventListener('pointerdown', handleFirstGesture);
-    document.removeEventListener('touchstart', handleFirstGesture);
-    document.removeEventListener('keydown', handleFirstGesture);
-    document.removeEventListener('click', handleFirstGesture);
-  }
-
-  function handleFirstGesture(event) {
-    if (state.soundMuted) {
-      removeUnlockListeners();
-      return;
-    }
-    if (event && event.target && event.target.closest && event.target.closest('#btn-sound')) {
-      return;
-    }
-    startBackgroundMusic();
-  }
-
-  function attachUnlockListeners() {
-    document.addEventListener('pointerdown', handleFirstGesture, { passive: true });
-    document.addEventListener('touchstart', handleFirstGesture, { passive: true });
-    document.addEventListener('keydown', handleFirstGesture);
-    document.addEventListener('click', handleFirstGesture, { passive: true });
-  }
-
-  function startBackgroundMusic({ force = false } = {}) {
+  function startMusic() {
     if (!bgAudio || bgAudio.dataset.broken === '1') return;
-    if (state.soundMuted && !force) return;
-
-    if (!bgAudio.paused) {
-      removeUnlockListeners();
-      updateSoundUI(true);
-      return;
-    }
-
-    if (force) {
-      state.soundMuted = false;
-      safeStorageSet(STORAGE_KEYS.soundMuted, '0');
-    }
-
-    try {
-      bgAudio.volume = 0;
-    } catch {
-      // iOS Safari mengunci properti volume
-    }
+    bgAudio.muted = false;
+    if (!bgAudio.paused) return;
 
     try {
       const playPromise = bgAudio.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(() => {
-            removeUnlockListeners();
-            updateSoundUI(true);
-            fadeInAudio(TARGET_VOLUME, 900);
-          })
-          .catch(() => {
-            updateSoundUI(false);
-          });
-      } else {
-        updateSoundUI(!bgAudio.paused);
-        if (!bgAudio.paused) {
-          removeUnlockListeners();
-          fadeInAudio(TARGET_VOLUME, 900);
-        }
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch((err) => {
+          console.warn('Audio play blocked:', err && err.name, err && err.message);
+        });
       }
-    } catch {
-      updateSoundUI(false);
+    } catch (err) {
+      console.warn('Audio play error:', err && err.name, err && err.message);
     }
   }
 
-  function toggleBackgroundMusic() {
+  function toggleMusic() {
     if (!bgAudio || bgAudio.dataset.broken === '1') return;
 
     if (bgAudio.paused) {
-      startBackgroundMusic({ force: true });
+      userMuted = false;
+      safeStorageSet(STORAGE_KEYS.soundMuted, '0');
+      startMusic();
     } else {
-      if (audioFadeRaf) {
-        cancelAnimationFrame(audioFadeRaf);
-        audioFadeRaf = 0;
-      }
-      bgAudio.pause();
-      state.soundMuted = true;
+      userMuted = true;
       safeStorageSet(STORAGE_KEYS.soundMuted, '1');
-      removeUnlockListeners();
-      updateSoundUI(false);
+      bgAudio.pause();
     }
   }
 
@@ -751,8 +662,8 @@
 
     progressFill.style.transform = `scaleX(${(clamped + 1) / TOTAL_PAGES})`;
 
-    btnPrev.disabled = clamped === 0;
-    btnNext.disabled = clamped === TOTAL_PAGES - 1;
+    prevPageBtn.disabled = clamped === 0;
+    nextPageBtn.disabled = clamped === TOTAL_PAGES - 1;
 
     for (let i = 0; i < pageDots.length; i += 1) {
       const isActive = i === clamped;
@@ -902,8 +813,12 @@
   }
 
   function restoreSession() {
-    state.soundMuted = safeStorageGet(STORAGE_KEYS.soundMuted) === '1';
-    updateSoundUI(false);
+    userMuted = safeStorageGet(STORAGE_KEYS.soundMuted) === '1';
+    if (musicBtn && soundLabel) {
+      musicBtn.classList.remove('is-playing');
+      musicBtn.setAttribute('aria-pressed', 'false');
+      soundLabel.textContent = userMuted ? 'Pause' : 'Musik';
+    }
 
     const savedName = safeStorageGet(STORAGE_KEYS.name);
     if (!savedName || !savedName.trim()) {
@@ -926,16 +841,31 @@
   }
 
   function bindEvents() {
-    if (btnSound) {
-      btnSound.addEventListener('click', toggleBackgroundMusic);
+    if (musicBtn) {
+      musicBtn.addEventListener('click', toggleMusic);
     }
 
     if (bgAudio) {
-      bgAudio.addEventListener('play', () => updateSoundUI(true));
-      bgAudio.addEventListener('pause', () => updateSoundUI(false));
+      bgAudio.addEventListener('play', syncMusicButton);
+      bgAudio.addEventListener('pause', syncMusicButton);
+      bgAudio.addEventListener('ended', syncMusicButton);
       bgAudio.addEventListener('error', () => {
+        const mediaErr = bgAudio.error;
+        console.warn('Audio error:', mediaErr && mediaErr.code, mediaErr && mediaErr.message);
         bgAudio.dataset.broken = '1';
-        if (btnSound) btnSound.hidden = true;
+        if (musicBtn) {
+          musicBtn.classList.remove('is-playing');
+          musicBtn.setAttribute('aria-pressed', 'false');
+          musicBtn.hidden = true;
+        }
+      });
+    }
+
+    if (submitBtn) {
+      submitBtn.addEventListener('click', () => {
+        if (nameInput.value.trim() && !userMuted) {
+          startMusic();
+        }
       });
     }
 
@@ -987,13 +917,16 @@
         return;
       }
 
+      if (!userMuted) {
+        startMusic();
+      }
+
       clearNameError();
       nameInput.value = trimmed;
       applyUserName(trimmed);
       safeStorageSet(STORAGE_KEYS.name, trimmed);
       state.page = 0;
       safeStorageSet(STORAGE_KEYS.page, 0);
-      startBackgroundMusic();
 
       if (reducedMotionQuery.matches) {
         showStage(2, { fromNavigation: true });
@@ -1021,9 +954,11 @@
       }, 820);
     });
 
-    btnToStage3.addEventListener('click', () => {
+    toStage3Btn.addEventListener('click', () => {
+      if (!userMuted && bgAudio && bgAudio.paused) {
+        startMusic();
+      }
       if (state.isTransitioning) return;
-      startBackgroundMusic();
       showStage(3, { fromNavigation: true });
     });
 
@@ -1038,9 +973,11 @@
       });
     }
 
-    btnToStage4.addEventListener('click', () => {
+    openBookBtn.addEventListener('click', () => {
+      if (!userMuted && bgAudio && bgAudio.paused) {
+        startMusic();
+      }
       if (state.isTransitioning) return;
-      startBackgroundMusic();
 
       if (reducedMotionQuery.matches) {
         showStage(4, { fromNavigation: true });
@@ -1062,13 +999,17 @@
       }
     });
 
-    btnPrev.addEventListener('click', () => {
-      startBackgroundMusic();
+    prevPageBtn.addEventListener('click', () => {
+      if (!userMuted && bgAudio && bgAudio.paused) {
+        startMusic();
+      }
       goToPage(state.page - 1);
     });
 
-    btnNext.addEventListener('click', () => {
-      startBackgroundMusic();
+    nextPageBtn.addEventListener('click', () => {
+      if (!userMuted && bgAudio && bgAudio.paused) {
+        startMusic();
+      }
       goToPage(state.page + 1);
     });
 
@@ -1102,11 +1043,6 @@
     verifyCartoonFallbacks();
     bindEvents();
     restoreSession();
-
-    if (!state.soundMuted) {
-      attachUnlockListeners();
-      startBackgroundMusic();
-    }
   }
 
   init();
