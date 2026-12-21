@@ -6,6 +6,7 @@
     stage: 'ulangTahun_tahap',
     page: 'ulangTahun_halaman',
     soundMuted: 'ulangTahun_sound_muted',
+    wishes: 'hbd_wishes',
   };
 
   const WA_NUMBER = '6283150107550';
@@ -18,10 +19,15 @@
 
   const state = {
     name: '',
-    stage: 1,
+    stage: '1',
     page: 0,
     isTransitioning: false,
     typedCount: 0,
+    wishes: {
+      hope: '',
+      want: '',
+      prayer: '',
+    },
   };
 
   const bgAudio = document.getElementById('bg-audio');
@@ -34,6 +40,7 @@
   const stages = [
     document.getElementById('stage-1'),
     document.getElementById('stage-2'),
+    document.getElementById('stage-wish'),
     document.getElementById('stage-3'),
     document.getElementById('stage-4'),
   ];
@@ -53,9 +60,20 @@
   const wavyUnderline = document.getElementById('wavy-underline');
   const toStage3Btn = document.getElementById('to-stage-3-btn');
 
+  const wishCard = document.getElementById('wish-card');
+  const wishForm = document.getElementById('wish-form');
+  const wishHopeInput = document.getElementById('wish-hope');
+  const wishWantInput = document.getElementById('wish-want');
+  const wishPrayerInput = document.getElementById('wish-prayer');
+  const wishError = document.getElementById('wish-error');
+  const saveWishBtn = document.getElementById('save-wish-btn');
+  const skipWishBtn = document.getElementById('skip-wish-btn');
+  const wishToast = document.getElementById('wish-toast');
+
   const miniBookCover = document.getElementById('mini-book-cover');
   const btnCake = document.getElementById('btn-cake');
   const cakeHint = document.getElementById('cake-hint');
+  const stage3WishNote = document.getElementById('stage-3-wish-note');
   const openBookBtn = document.getElementById('open-book-btn');
 
   const bookStack = document.getElementById('book-stack');
@@ -64,10 +82,12 @@
   const progressFill = document.getElementById('book-progress-fill');
   const pageDotsWrap = document.getElementById('page-dots');
   const finaleRain = document.getElementById('finale-rain');
+  const wishSummaryCard = document.getElementById('wish-summary-card');
+  const wishSummaryList = document.getElementById('wish-summary-list');
   const prevPageBtn = document.getElementById('prev-page-btn');
   const nextPageBtn = document.getElementById('next-page-btn');
   const btnRestart = document.getElementById('btn-restart-book');
-  const waCta = document.getElementById('wa-cta');
+  const waBtn = document.getElementById('wa-btn');
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointerQuery = window.matchMedia('(pointer: fine)');
@@ -499,19 +519,105 @@
     typewriterTimer = window.setTimeout(step, 260);
   }
 
+  function cleanWishInput(str) {
+    return String(str || '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/\n{2,}/g, '\n')
+      .trim();
+  }
+
+  function loadSavedWishes() {
+    const raw = safeStorageGet(STORAGE_KEYS.wishes);
+    if (!raw) return { hope: '', want: '', prayer: '' };
+
+    try {
+      const parsed = JSON.parse(raw);
+      return {
+        hope: cleanWishInput(parsed && parsed.hope),
+        want: cleanWishInput(parsed && parsed.want),
+        prayer: cleanWishInput(parsed && parsed.prayer),
+      };
+    } catch {
+      return { hope: '', want: '', prayer: '' };
+    }
+  }
+
+  function buildWhatsAppUrl(name, wishes) {
+    const safeName = name || 'Aku';
+    const lines = [
+      `Terima kasih banyak atas ucapan ulang tahunnya! Aku (${safeName}) udah baca sampai halaman terakhir :)`,
+    ];
+    if (wishes.hope) lines.push(`Harapanku: ${wishes.hope}`);
+    if (wishes.want) lines.push(`Yang lagi aku pengenin: ${wishes.want}`);
+    if (wishes.prayer) lines.push(`Doaku: ${wishes.prayer}`);
+
+    return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  }
+
+  function renderWishSummary(wishes) {
+    if (!wishSummaryCard || !wishSummaryList) return;
+    while (wishSummaryList.firstChild) {
+      wishSummaryList.removeChild(wishSummaryList.firstChild);
+    }
+
+    const entries = [];
+    if (wishes.hope) entries.push(`Harapanku: ${wishes.hope}`);
+    if (wishes.want) entries.push(`Yang lagi aku pengenin: ${wishes.want}`);
+    if (wishes.prayer) entries.push(`Doaku: ${wishes.prayer}`);
+
+    if (entries.length === 0) {
+      wishSummaryCard.hidden = true;
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const line of entries) {
+      const li = document.createElement('li');
+      li.textContent = line;
+      frag.appendChild(li);
+    }
+    wishSummaryList.appendChild(frag);
+    wishSummaryCard.hidden = false;
+  }
+
+  function refreshWishIntegrations() {
+    if (waBtn) {
+      waBtn.href = buildWhatsAppUrl(state.name, state.wishes);
+    }
+    renderWishSummary(state.wishes);
+
+    if (stage3WishNote) {
+      const hasAnyWish = Boolean(state.wishes.hope || state.wishes.want || state.wishes.prayer);
+      stage3WishNote.textContent = hasAnyWish
+        ? 'Tiup lilinnya biar semua harapan & doamu diaminkan ✨'
+        : 'Tiup lilinnya & buat harapan terbaikmu hari ini ✨';
+    }
+  }
+
   function applyUserName(name) {
     state.name = name;
     for (const el of nameTargets) {
       el.textContent = name;
     }
-
-    const message = `Terima kasih banyak atas ucapan ulang tahunnya! Aku (${name}) udah baca sampai halaman terakhir :)`;
-    waCta.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+    refreshWishIntegrations();
   }
 
   function resetEnvelopeVisuals() {
     envelopeWrap.classList.remove('is-popping', 'is-opening', 'is-lifting');
     envelope.classList.remove('is-shaking');
+  }
+
+  function resetWishVisuals() {
+    if (wishCard) {
+      wishCard.classList.remove('is-shaking', 'is-saving');
+    }
+    if (wishError) {
+      wishError.hidden = true;
+      wishError.textContent = '';
+    }
+    if (wishToast) {
+      wishToast.hidden = true;
+    }
   }
 
   function resetStage3Visuals() {
@@ -524,12 +630,13 @@
     }
   }
 
-  function showStage(stageNumber, { persist = true, fromNavigation = true } = {}) {
-    const previousStage = state.stage;
-    state.stage = stageNumber;
+  function showStage(stageId, { persist = true, fromNavigation = true } = {}) {
+    const targetId = String(stageId);
+    const previousStage = String(state.stage);
+    state.stage = targetId;
     state.isTransitioning = false;
 
-    if (previousStage === 2 && stageNumber !== 2) {
+    if (previousStage === '2' && targetId !== '2') {
       stopTypewriter();
       if (state.name && typewriterName) {
         typewriterName.textContent = state.name;
@@ -539,33 +646,79 @@
 
     for (const section of stages) {
       if (!section) continue;
-      const target = Number(section.dataset.stage);
-      const active = target === stageNumber;
+      const active = String(section.dataset.stage) === targetId;
       section.classList.toggle('is-active', active);
       section.setAttribute('aria-hidden', active ? 'false' : 'true');
     }
 
     if (persist) {
-      safeStorageSet(STORAGE_KEYS.stage, stageNumber);
+      safeStorageSet(STORAGE_KEYS.stage, targetId);
     }
 
-    if (stageNumber === 1) {
+    if (targetId === '1') {
       resetEnvelopeVisuals();
-    } else if (stageNumber === 2) {
+    } else if (targetId === '2') {
       if (state.name) {
         startTypewriterName(state.name);
       }
-    } else if (stageNumber === 3) {
+    } else if (targetId === 'wish') {
+      resetWishVisuals();
+    } else if (targetId === '3') {
       resetStage3Visuals();
+      refreshWishIntegrations();
       if (fromNavigation) {
         launchCrossfireConfetti(18);
       }
-    } else if (stageNumber === 4) {
+    } else if (targetId === '4') {
       applyBookStackState(state.page, {
         direction: 0,
         revealText: true,
         triggerFinale: state.page === TOTAL_PAGES - 1 && fromNavigation,
       });
+    }
+  }
+
+  function showWishError(message) {
+    if (!wishError || !wishCard) return;
+    wishError.textContent = message;
+    wishError.hidden = false;
+    wishError.classList.remove('is-bouncing');
+    void wishError.offsetWidth;
+    wishError.classList.add('is-bouncing');
+
+    wishCard.classList.remove('is-shaking');
+    void wishCard.offsetWidth;
+    wishCard.classList.add('is-shaking');
+  }
+
+  function clearWishError() {
+    if (wishError && !wishError.hidden) {
+      wishError.hidden = true;
+      wishError.textContent = '';
+    }
+    if (wishCard) {
+      wishCard.classList.remove('is-shaking');
+    }
+  }
+
+  function spawnWishSaveEffect() {
+    if (wishCard) {
+      wishCard.classList.add('is-saving');
+    }
+    if (wishToast) {
+      wishToast.hidden = false;
+    }
+
+    if (!reducedMotionQuery.matches && wishCard) {
+      const note = document.createElement('div');
+      note.className = 'wish-fold-note';
+      note.setAttribute('aria-hidden', 'true');
+      note.appendChild(createMiniHeartSvg(20));
+      removeWithFallback(note, 900);
+      wishCard.appendChild(note);
+
+      const rect = wishCard.getBoundingClientRect();
+      spawnRadialFx(rect.left + rect.width / 2, rect.top + rect.height * 0.45, 12, 68, false);
     }
   }
 
@@ -671,8 +824,11 @@
       pageDots[i].setAttribute('aria-selected', isActive ? 'true' : 'false');
     }
 
-    if (triggerFinale && clamped === TOTAL_PAGES - 1) {
-      launchCrossfireConfetti(18);
+    if (clamped === TOTAL_PAGES - 1) {
+      refreshWishIntegrations();
+      if (triggerFinale) {
+        launchCrossfireConfetti(18);
+      }
     }
   }
 
@@ -699,9 +855,9 @@
   }
 
   function handlePointerDown(event) {
-    if (state.stage !== 4) return;
+    if (String(state.stage) !== '4') return;
     if (event.button !== undefined && event.button !== 0) return;
-    if (event.target.closest('button, a, input')) return;
+    if (event.target.closest('button, a, input, textarea')) return;
 
     drag.active = true;
     drag.pointerId = event.pointerId;
@@ -820,9 +976,15 @@
       soundLabel.textContent = userMuted ? 'Pause' : 'Musik';
     }
 
+    state.wishes = loadSavedWishes();
+    if (wishHopeInput) wishHopeInput.value = state.wishes.hope;
+    if (wishWantInput) wishWantInput.value = state.wishes.want;
+    if (wishPrayerInput) wishPrayerInput.value = state.wishes.prayer;
+
     const savedName = safeStorageGet(STORAGE_KEYS.name);
     if (!savedName || !savedName.trim()) {
-      showStage(1, { persist: false, fromNavigation: false });
+      refreshWishIntegrations();
+      showStage('1', { persist: false, fromNavigation: false });
       return;
     }
 
@@ -835,8 +997,9 @@
       state.page = savedPage;
     }
 
-    const savedStage = Number(safeStorageGet(STORAGE_KEYS.stage));
-    const targetStage = savedStage >= 2 && savedStage <= 4 ? savedStage : 2;
+    const validStages = new Set(['2', 'wish', '3', '4']);
+    const savedStage = safeStorageGet(STORAGE_KEYS.stage);
+    const targetStage = validStages.has(savedStage) ? savedStage : '2';
     showStage(targetStage, { persist: false, fromNavigation: false });
   }
 
@@ -929,7 +1092,7 @@
       safeStorageSet(STORAGE_KEYS.page, 0);
 
       if (reducedMotionQuery.matches) {
-        showStage(2, { fromNavigation: true });
+        showStage('2', { fromNavigation: true });
         return;
       }
 
@@ -950,7 +1113,7 @@
       }, 480);
 
       window.setTimeout(() => {
-        showStage(2, { fromNavigation: true });
+        showStage('2', { fromNavigation: true });
       }, 820);
     });
 
@@ -959,8 +1122,69 @@
         startMusic();
       }
       if (state.isTransitioning) return;
-      showStage(3, { fromNavigation: true });
+      showStage('wish', { fromNavigation: true });
     });
+
+    if (wishForm) {
+      [wishHopeInput, wishWantInput, wishPrayerInput].forEach((inputEl) => {
+        if (inputEl) {
+          inputEl.addEventListener('input', clearWishError);
+        }
+      });
+
+      if (saveWishBtn) {
+        saveWishBtn.addEventListener('click', () => {
+          if (!userMuted && bgAudio && bgAudio.paused) {
+            startMusic();
+          }
+        });
+      }
+
+      wishForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (state.isTransitioning) return;
+
+        if (!userMuted && bgAudio && bgAudio.paused) {
+          startMusic();
+        }
+
+        const hope = cleanWishInput(wishHopeInput && wishHopeInput.value);
+        const want = cleanWishInput(wishWantInput && wishWantInput.value);
+        const prayer = cleanWishInput(wishPrayerInput && wishPrayerInput.value);
+
+        if (!hope && !want && !prayer) {
+          showWishError('Isi minimal satu dulu ya, biar doanya bisa ikut diaminkan ✨');
+          return;
+        }
+
+        clearWishError();
+        state.wishes = { hope, want, prayer };
+        safeStorageSet(STORAGE_KEYS.wishes, JSON.stringify(state.wishes));
+        refreshWishIntegrations();
+
+        if (reducedMotionQuery.matches) {
+          showStage('3', { fromNavigation: true });
+          return;
+        }
+
+        state.isTransitioning = true;
+        spawnWishSaveEffect();
+        window.setTimeout(() => {
+          showStage('3', { fromNavigation: true });
+        }, 750);
+      });
+    }
+
+    if (skipWishBtn) {
+      skipWishBtn.addEventListener('click', () => {
+        if (!userMuted && bgAudio && bgAudio.paused) {
+          startMusic();
+        }
+        if (state.isTransitioning) return;
+        clearWishError();
+        showStage('3', { fromNavigation: true });
+      });
+    }
 
     if (btnCake) {
       btnCake.addEventListener('click', () => {
@@ -980,7 +1204,7 @@
       if (state.isTransitioning) return;
 
       if (reducedMotionQuery.matches) {
-        showStage(4, { fromNavigation: true });
+        showStage('4', { fromNavigation: true });
         return;
       }
 
@@ -988,7 +1212,7 @@
       miniBookCover.classList.add('is-opening');
 
       window.setTimeout(() => {
-        showStage(4, { fromNavigation: true });
+        showStage('4', { fromNavigation: true });
       }, 460);
     });
 
@@ -1023,7 +1247,7 @@
     window.addEventListener('pointercancel', handlePointerEnd);
 
     document.addEventListener('keydown', (event) => {
-      if (state.stage !== 4) return;
+      if (String(state.stage) !== '4') return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
       if (event.key === 'ArrowRight') {

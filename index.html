@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#FAF7F2">
   <title>Buku Kecil Ulang Tahun</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <main class="app-shell" id="app">
@@ -231,6 +231,63 @@
       </div>
     </section>
 
+    <!-- Tahap 2.5: Tulis Harapan, Keinginan & Doa -->
+    <section class="stage stage--wish" id="stage-wish" data-stage="wish" aria-hidden="true" aria-labelledby="stage-wish-title">
+      <div class="wish-card" id="wish-card">
+        <p class="eyebrow">Lembar Doa</p>
+        <h2 class="display-title" id="stage-wish-title">Sebelum tiup lilin...</h2>
+        <p class="lead-text">Tulis dulu harapan, keinginan, sama doa kamu di umur yang baru ini, ya.</p>
+
+        <form class="wish-form" id="wish-form" novalidate>
+          <div class="wish-field">
+            <label class="wish-label" for="wish-hope">Harapan di umur baru</label>
+            <textarea
+              class="wish-textarea"
+              id="wish-hope"
+              rows="2"
+              maxlength="240"
+              placeholder="Misal: sehat terus, lebih tenang, makin lancar..."
+            ></textarea>
+          </div>
+
+          <div class="wish-field">
+            <label class="wish-label" for="wish-want">Hal yang lagi dipengenin</label>
+            <textarea
+              class="wish-textarea"
+              id="wish-want"
+              rows="2"
+              maxlength="240"
+              placeholder="Apa aja yang lagi pengen kamu capai atau punya..."
+            ></textarea>
+          </div>
+
+          <div class="wish-field">
+            <label class="wish-label" for="wish-prayer">Doa buat diri sendiri &amp; kita</label>
+            <textarea
+              class="wish-textarea"
+              id="wish-prayer"
+              rows="2"
+              maxlength="240"
+              placeholder="Tulis doa terbaikmu di sini..."
+            ></textarea>
+          </div>
+
+          <p class="form-error" id="wish-error" role="alert" aria-live="polite" hidden></p>
+
+          <button class="btn btn-primary btn-full btn-shimmer" id="save-wish-btn" type="submit">
+            <span>Simpan &amp; Tiup Lilin</span>
+            <span class="btn-arrow-nudge" aria-hidden="true">→</span>
+          </button>
+
+          <button class="btn-link-skip" id="skip-wish-btn" type="button">Lewati dulu</button>
+        </form>
+
+        <div class="wish-toast" id="wish-toast" role="status" aria-live="polite" hidden>
+          Doamu udah disimpan, sekarang tiup lilinnya ya!
+        </div>
+      </div>
+    </section>
+
     <!-- Tahap 3: Pembuka Ulang Tahun, Kue Interaktif & Sampul Mini-Buku -->
     <section class="stage stage--opener" id="stage-3" data-stage="3" aria-hidden="true" aria-labelledby="stage-3-title">
       <div class="mini-book-scene">
@@ -332,6 +389,7 @@
               Hari spesialmu
             </p>
             <h2 class="display-title opener-reveal" id="stage-3-title">Selamat ulang tahun, <span data-user-name></span></h2>
+            <p class="cake-wish-note" id="stage-3-wish-note">Tiup lilinnya biar semua harapan &amp; doamu diaminkan ✨</p>
             <p class="lead-text opener-sub">Geser ke samping untuk membuka tiap halaman...</p>
           </div>
 
@@ -719,11 +777,16 @@
                       </span>
                     </h2>
 
-                    <div class="final-actions reveal-item" style="--i: 2;">
+                    <div class="wish-summary-card reveal-item" id="wish-summary-card" style="--i: 2;" hidden>
+                      <p class="wish-summary-title">Catatan harapan &amp; doamu ✨</p>
+                      <ul class="wish-summary-list" id="wish-summary-list"></ul>
+                    </div>
+
+                    <div class="final-actions reveal-item" style="--i: 3;">
                       <div class="wa-cta-wrap">
                         <a
                           class="btn btn-primary btn-full btn-shimmer"
-                          id="wa-cta"
+                          id="wa-btn"
                           href="https://wa.me/6283150107550"
                           target="_blank"
                           rel="noopener noreferrer"

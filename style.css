@@ -255,6 +255,7 @@ body {
 
 .stage--intro,
 .stage--welcome,
+.stage--wish,
 .stage--opener {
   padding-top: max(56px, calc(env(safe-area-inset-top) + 46px));
   justify-content: flex-start;
@@ -904,6 +905,170 @@ body {
   color: var(--tb-color, var(--accent));
   will-change: transform, opacity;
   animation: tapSparkle 680ms var(--ease-smooth) forwards;
+}
+
+/* Tahap 2.5: Tulis Harapan, Keinginan & Doa */
+.wish-card {
+  position: relative;
+  width: min(92vw, 440px);
+  min-height: auto;
+  margin: auto 0;
+  background-color: var(--bg-paper);
+  border: 1.5px solid var(--paper-edge);
+  border-radius: 20px;
+  padding: 24px 20px 20px;
+  text-align: center;
+  transition: transform 360ms var(--ease-smooth), opacity 320ms ease;
+}
+
+.stage--wish.is-active .wish-card {
+  animation: popInSpring 520ms var(--ease-spring) backwards;
+}
+
+.wish-card.is-shaking {
+  animation: shake 420ms var(--ease-smooth) !important;
+}
+
+.wish-card.is-saving {
+  transform: scale(0.97);
+}
+
+.wish-card .lead-text {
+  margin-bottom: 16px;
+}
+
+.wish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.wish-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.wish-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.wish-textarea {
+  width: 100%;
+  resize: none;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--ink);
+  background-color: var(--bg-cream);
+  border: 1.5px solid var(--paper-edge);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 180ms ease;
+}
+
+.wish-textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.wish-textarea:focus {
+  border-color: var(--accent);
+}
+
+.btn-link-skip {
+  align-self: center;
+  margin-top: 2px;
+  padding: 6px 14px;
+  border: 0;
+  background-color: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 160ms ease, transform 180ms var(--ease-spring);
+}
+
+.btn-link-skip:hover {
+  color: var(--ink);
+}
+
+.btn-link-skip:active {
+  transform: scale(0.94);
+}
+
+.wish-toast {
+  margin-top: 12px;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background-color: var(--bg-tint);
+  border: 1px solid var(--gold);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  animation: popInSpring 380ms var(--ease-spring) backwards;
+}
+
+.wish-fold-note {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--bg-paper);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: wishFoldLift 740ms var(--ease-spring) forwards;
+}
+
+.cake-wish-note {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--accent);
+}
+
+.wish-summary-card {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: var(--bg-cream);
+  border: 1px solid var(--paper-edge);
+  text-align: left;
+}
+
+.wish-summary-title {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+.wish-summary-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 /* Tahap 3: Pesta Ulang Tahun, Kue Lilin & Sampul 3D */
@@ -2277,6 +2442,21 @@ body {
   }
 }
 
+@keyframes wishFoldLift {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 10px, 0) scale(0.55) rotate(-6deg);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(-50%, -18px, 0) scale(1.08) rotate(3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -95px, 0) scale(0.75) rotate(8deg);
+  }
+}
+
 @media (max-height: 620px) {
   .stage {
     padding-top: 10px;
@@ -2285,8 +2465,17 @@ body {
 
   .stage--intro,
   .stage--welcome,
+  .stage--wish,
   .stage--opener {
     padding-top: 48px;
+  }
+
+  .wish-card {
+    padding: 18px 16px;
+  }
+
+  .wish-form {
+    gap: 8px;
   }
 
   .envelope-flap {
